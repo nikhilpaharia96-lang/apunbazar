@@ -11,6 +11,7 @@ import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useCart, useInvalidateCart } from "@/hooks/use-shop-data";
+import { CheckoutSkeleton } from "@/components/skeletons";
 import { useSession } from "@/hooks/use-session";
 import { useToast } from "@/hooks/use-toast";
 import {
@@ -88,7 +89,7 @@ function FieldInput({ control, name, label, placeholder, type = "text", icon, in
 export default function Checkout() {
   useSEO({ title: "Checkout", noindex: true });
   const [, navigate]     = useLocation();
-  const { cart }         = useCart();
+  const { cart, isLoading: cartLoading } = useCart();
   const { sessionId }    = useSession();
   const { toast }        = useToast();
   const invalidateCart   = useInvalidateCart();
@@ -262,6 +263,9 @@ export default function Checkout() {
       </div>
     );
   }
+
+  // ── Cart still loading → skeleton (avoids a false "Cart khali hai" flash) ──
+  if (cartLoading && !cart) return <CheckoutSkeleton />;
 
   // ── Empty cart ─────────────────────────────────────────────────────────────
   if (!cart || cartItems.length === 0) {

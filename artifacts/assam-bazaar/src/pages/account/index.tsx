@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { LogOut, Package, MapPin, Loader2, ChevronRight } from "lucide-react";
+import { LogOut, Package, MapPin, ChevronRight } from "lucide-react";
 import { useCustomer, customerLogout, fetchMyOrders, updateCustomer, dropSessionIf401 } from "@/lib/customer-auth";
 import { useSEO } from "@/hooks/use-seo";
+import { OrderRowsSkeleton } from "@/components/skeletons";
 
 const STATES = ["Assam", "Arunachal Pradesh", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Sikkim", "Tripura", "West Bengal", "Bihar", "Delhi", "Gujarat", "Karnataka", "Kerala", "Maharashtra", "Rajasthan", "Tamil Nadu", "Telangana", "Uttar Pradesh", "Other"];
 const STATUS_TONE: Record<string, string> = { pending: "bg-amber-50 text-amber-800", confirmed: "bg-blue-50 text-blue-800", processing: "bg-blue-50 text-blue-800", shipped: "bg-indigo-50 text-indigo-800", delivered: "bg-emerald-50 text-emerald-800", cancelled: "bg-gray-100 text-gray-700", refunded: "bg-gray-100 text-gray-700" };
@@ -49,7 +50,7 @@ export default function Account() {
 
         <section aria-labelledby="orders-h" className="bg-white rounded-2xl border border-gray-100 p-4 sm:p-5">
           <h2 id="orders-h" className="font-bold text-gray-900 flex items-center gap-2 mb-3"><Package className="h-5 w-5" style={{ color: "#1a5c2a" }} />My orders</h2>
-          {orders.isLoading ? <p className="text-sm text-gray-600 flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" />Loading your orders…</p>
+          {orders.isLoading ? <OrderRowsSkeleton />
             : orders.error ? <p className="text-sm text-red-700">Couldn’t load your orders. Please try again.</p>
             : !orders.data?.orders.length ? (
               <div className="text-center py-6"><p className="text-gray-700 font-semibold">No orders yet</p><p className="text-sm text-gray-600 mb-3">Your orders will appear here.</p>
